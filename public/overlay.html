@@ -13,7 +13,7 @@
 
   <script>
     async function loop() {
-      const winnerRes = await fetch('https://your-backend-url/winner');
+      const winnerRes = await fetch('https://emoji-riddle-rush-backend.onrender.com/winner');
       const winner = await winnerRes.json();
 
       if (winner.name) {
@@ -21,7 +21,7 @@
         document.getElementById('status').textContent = '';
         await new Promise(r => setTimeout(r, 1500));
 
-        const lbRes = await fetch('https://your-backend-url/leaderboard');
+        const lbRes = await fetch('https://emoji-riddle-rush-backend.onrender.com/leaderboard');
         const lb = await lbRes.json();
         document.getElementById('riddle').textContent = '🏆 Leaderboard';
         document.getElementById('status').innerHTML = lb.top.map(([user, score], i) =>
@@ -30,7 +30,7 @@
         await new Promise(r => setTimeout(r, 1500));
       }
 
-      const riddleRes = await fetch('https://your-backend-url/riddle');
+      const riddleRes = await fetch('https://emoji-riddle-rush-backend.onrender.com/riddle');
       const riddle = await riddleRes.json();
       document.getElementById('riddle').textContent = riddle.emoji;
       document.getElementById('status').textContent = 'Guess the word!';
