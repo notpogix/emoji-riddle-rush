@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body { font-family: sans-serif; color: white; background: transparent; text-align: center; }
+    .emoji { font-size: 5em; margin-top: 20px; }
+    .status { font-size: 2em; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <div class="emoji" id="riddle">🔍</div>
+  <div class="status" id="status">Waiting for winner...</div>
+
+  <script>
+    async function loop() {
+      const winnerRes = await fetch('https://your-backend-url/winner');
+      const winner = await winnerRes.json();
+
+      if (winner.name) {
+        document.getElementById('riddle').textContent = `🎉 ${winner.name} guessed it!`;
+        document.getElementById('status').textContent = '';
+        await new Promise(r => setTimeout(r, 1500));
+
+        const lbRes = await fetch('https://your-backend-url/leaderboard');
+        const lb = await lbRes.json();
+        document.getElementById('riddle').textContent = '🏆 Leaderboard';
+        document.getElementById('status').innerHTML = lb.top.map(([user, score], i) =>
+          `${i + 1}. ${user}: ${score} pts`
+        ).join('<br>');
+        await new Promise(r => setTimeout(r, 1500));
+      }
+
+      const riddleRes = await fetch('https://your-backend-url/riddle');
+      const riddle = await riddleRes.json();
+      document.getElementById('riddle').textContent = riddle.emoji;
+      document.getElementById('status').textContent = 'Guess the word!';
+      setTimeout(loop, 4500);
+    }
+
+    loop();
+  </script>
+</body>
+</html>
